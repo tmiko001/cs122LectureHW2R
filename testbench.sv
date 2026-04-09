@@ -8,12 +8,18 @@ module testbench();
 reg Clk;
 reg endianness_in;
 reg endianness_out;
-integer word_in;
+reg [31:0] word_in;
 wire [31:0] word_out;
 reg pass;
 
 // Instantiate the unit under test
-endianness_converter uut(Clk, word_in, endianness_in, endianness_out, word_out);
+endianness_converter uut(
+    .clk(Clk),
+    .word(word_in),
+    .endianness_in(endianness_in),
+    .endianness_out(endianness_out),
+    .converted_word(word_out)
+);
 
 initial begin
     // Set up output to VCDD file
